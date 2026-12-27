@@ -1,0 +1,35 @@
+{
+ "id": "./",
+ "name": "Kettlebell Exercise",
+ "short_name": "Kettlebell",
+ "description": "50 animated kettlebell exercises, timed workouts and progress tracking.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#141416",
+ "theme_color": "#141416",
+ "categories": [
+  "fitness",
+  "health"
+ ],
+ "icons": [
+  {
+   "src": "../assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../assets/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

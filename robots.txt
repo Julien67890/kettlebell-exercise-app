@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://julien67890.github.io/kettlebell-exercise-app/sitemap.xml
