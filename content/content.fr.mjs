@@ -98,7 +98,7 @@ export const T = {
 lang:'fr',name:'Kettlebell Exercices',other:'English',otherCode:'en',skip:'Aller au contenu',
 nav:{ex:'Exercices',wo:'Séances',guide:'Quel poids ?',app:'Ouvrir l’appli'},
 slugs:{ex:'exercices',wo:'seances',guide:'quel-poids-kettlebell',priv:'confidentialite'},
-home:{title:'Kettlebell Exercices : 50 exercices animés et une appli gratuite',d:'50 exercices de kettlebell montrés par un coach animé, des séances minutées et des charges adaptées. Gratuit, sans pub, sans compte, hors ligne.',
+home:{pick:'Choisis un muscle pour voir ses exercices.',side:'Côté affiché',front:'Face',back:'Dos',title:'Kettlebell Exercices : 50 exercices animés et une appli gratuite',d:'50 exercices de kettlebell montrés par un coach animé, des séances minutées et des charges adaptées. Gratuit, sans pub, sans compte, hors ligne.',
  h1:'Apprends chaque geste au kettlebell, puis entraîne-toi',p:'50 exercices exécutés par un coach animé, avec les muscles qui travaillent en rouge. Des séances minutées, construites avec les kettlebells que tu possèdes.',cta:'Ouvrir l’appli gratuite',cta2:'Voir les 50 exercices',free:'Gratuit, sans pub, sans compte. Fonctionne hors ligne après la première ouverture.',
  f1:'Regarde le geste, étape par étape',f1p:'Chaque exercice est animé et découpé en positions claires. Ralentis, arrête-toi sur une étape, vois les muscles qui travaillent et les erreurs à éviter.',
  f2:'Entraîne-toi avec tes cloches',f2p:'Coche tes kettlebells et ton niveau. L’appli propose un poids pour chaque geste et change les répétitions quand la cloche est un peu légère ou un peu lourde.',

@@ -6,7 +6,7 @@ const here=path.dirname(fileURLToPath(import.meta.url)),out=path.resolve(process
 const cfg=JSON.parse(fs.readFileSync(path.join(here,'config.json'))),BASE=(process.env.SITE_URL||cfg.siteUrl).replace(/\/?$/,'/');
 const data=l=>JSON.parse(fs.readFileSync(path.join(here,`content/data.${l}.json`))),D={en:data('en'),fr:data('fr')},C={en,fr};
 const REF={F:[[6,8,12],[8,12,16],[12,16,24]],H:[[8,12,16],[12,16,24],[16,24,32]]};
-const DET=Object.keys(en.ex);
+const ZONES=JSON.parse(fs.readFileSync(path.join(here,'content/zones.json')));const DET=Object.keys(en.ex);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const nb=(s,l)=>l=='fr'?s.replace(/ ([:;?!»])/g,'\u00a0$1').replace(/« /g,'«\u00a0'):s;
 const cap=s=>s[0].toUpperCase()+s.slice(1);
@@ -52,7 +52,12 @@ for(const l of ['en','fr']){
  const wcard=(u,k)=>{const w=wo[k],p=d.PR[w.i];return`<a class="wcard" href="${u(P(l,'wop',w.slug))}"><span class="mins">${p[2]}<small>${T.wop.min}</small></span><span><b>${w.h}</b>${[...new Set(p[4])].map(i=>by[i].n).join(', ')}</span></a>`};
  const kg=k=>T.kg(k),home=[T.crumb,P(l,'home')];
  page(l,'home',0,{title:T.home.title,d:T.home.d,ld:[{'@context':'https://schema.org','@type':'WebApplication',name:T.name,url:BASE+APP,applicationCategory:'HealthApplication',operatingSystem:'Any',inLanguage:['en','fr'],description:T.home.d,offers:{'@type':'Offer',price:'0',priceCurrency:'EUR'}}],body:u=>{const h=T.home;return`
-<section class="hero"><div class="w"><div><h1>${h.h1}</h1><p class="lead">${h.p}</p><p class="acts"><a class="btn" href="${u(APP)}?lang=${l}">${h.cta}</a><a class="btn ghost" href="${u(P(l,'ex'))}">${h.cta2}</a></p><p class="free">${h.free}</p></div><div class="stage">${anim(u,'swing',T.exp.anim+by.swing.n,1)}</div></div></section>
+<section class="hero"><div class="w"><div><h1>${h.h1}</h1><p class="lead">${h.p}</p><p class="acts"><a class="btn" href="${u(APP)}?lang=${l}">${h.cta}</a><a class="btn ghost" href="${u(P(l,'ex'))}">${h.cta2}</a></p><p class="free">${h.free}</p></div><div class="body"><div class="figs">${[['H','man'],['F','woman']].map(([k,f])=>`<svg viewBox="45 0 450 1180" aria-hidden="true"><image x="40" y="0" width="960" height="1180" preserveAspectRatio="none" href="${u(`assets/muscles-${f}.webp`)}"/>${Object.entries(ZONES[k]).map(([g,p])=>`<a href="${u(P(l,'ex'))}#${g}" tabindex="-1" data-z="${g}"><title>${d.GRP[g][0]}</title><path d="${p}"/></a>`).join('')}</svg>`).join('')}</div>
+<div class="view"><p>${h.pick}</p><div role="group" aria-label="${h.side}"><button type="button" aria-pressed="true" data-v="45">${h.front}</button><button type="button" aria-pressed="false" data-v="${555}">${h.back}</button></div></div>
+<nav class="chips" aria-label="${T.exl.jump}">${Object.entries(d.GRP).map(([g,[n]])=>`<a href="${u(P(l,'ex'))}#${g}" data-z="${g}">${n}</a>`).join('')}</nav></div></div></section>
+<script>(()=>{const b=document.querySelector('.body'),z=g=>b.querySelectorAll('[data-z]').forEach(a=>a.classList.toggle('on',a.dataset.z==g));
+b.querySelectorAll('button').forEach(t=>t.addEventListener('click',()=>{b.querySelectorAll('svg').forEach(s=>s.setAttribute('viewBox',t.dataset.v+' 0 450 1180'));b.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o==t))}));
+for(const e of ['mouseover','focusin'])b.addEventListener(e,v=>z(v.target.closest('[data-z]')?.dataset.z));b.addEventListener('mouseleave',()=>z())})()</script>
 <section class="w feats">${[1,2,3].map(i=>`<div class="feat"><div class="shot"><img src="${u(`assets/app-${l}-${i}.webp`)}" width="390" height="700" loading="lazy" alt=""></div><h2>${h['f'+i]}</h2><p>${h[`f${i}p`]}</p></div>`).join('')}</section>
 <section class="w"><h2>${h.start}</h2><p>${h.startp}</p><div class="grid">${DET.slice(0,8).map(i=>card(u,i)).join('')}</div><p><a class="more" href="${u(P(l,'ex'))}">${h.cta2}</a></p></section>
 <section class="band"><div class="w"><h2>${h.wo}</h2><p>${h.wop}</p><div class="wos">${wo.map((_,k)=>wcard(u,k)).join('')}</div></div></section>

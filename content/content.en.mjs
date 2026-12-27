@@ -98,7 +98,7 @@ export const T = {
 lang:'en',name:'Kettlebell Exercise',other:'Français',otherCode:'fr',skip:'Skip to content',
 nav:{ex:'Exercises',wo:'Workouts',guide:'Which weight?',app:'Open the app'},
 slugs:{ex:'exercises',wo:'workouts',guide:'kettlebell-weight-guide',priv:'privacy'},
-home:{title:'Kettlebell Exercise: 50 animated exercises and a free app',d:'50 kettlebell exercises shown by an animated coach, timed workouts and weights adapted to you. Free, no ads, no account, works offline.',
+home:{pick:'Pick a muscle to see its exercises.',side:'Side shown',front:'Front',back:'Back',title:'Kettlebell Exercise: 50 animated exercises and a free app',d:'50 kettlebell exercises shown by an animated coach, timed workouts and weights adapted to you. Free, no ads, no account, works offline.',
  h1:'Learn every kettlebell move, then train with it',p:'50 exercises performed by an animated coach, with the working muscles in red. Timed workouts built around the kettlebells you own.',cta:'Open the free app',cta2:'See the 50 exercises',free:'Free, no ads, no account. Works offline once opened.',
  f1:'Watch the move, step by step',f1p:'Every exercise is animated and split into clear positions. Slow it down, stop on a step, see which muscles work and which mistakes to avoid.',
  f2:'Train with the bells you own',f2p:'Tick your kettlebells and your level. The app suggests a weight for each move and changes the reps when your bell is a little light or heavy.',
