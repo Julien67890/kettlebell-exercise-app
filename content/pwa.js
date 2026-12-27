@@ -1,0 +1,11 @@
+/* Web version only: offline support and "install" block at the top of the Guide tab */
+(()=>{if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const PLAY=__PLAY__,fr=document.documentElement.lang=='fr',ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||navigator.maxTouchPoints>1&&/Mac/.test(ua),and=/Android/.test(ua);
+const seul=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone;if(seul())return;
+const d=document.createElement('div');d.className='opt';let ev=null;
+const show=()=>{const play=and&&PLAY;d.innerHTML=`<h2>${fr?'Installer l’appli':'Install the app'}</h2><p style="font-weight:400">${play?(fr?'L’appli est aussi sur le Play Store.':'The app is also on the Play Store.'):ios?(fr?'Dans Safari : Partager, puis « Sur l’écran d’accueil ». L’appli marche ensuite sans connexion.':'In Safari: Share, then “Add to Home Screen”. The app then works without a connection.'):(fr?'Ajoute-la à ton écran d’accueil : elle marche ensuite sans connexion.':'Add it to your home screen: it then works without a connection.')}${!play&&!ios&&!ev?(fr?' Dans Chrome ou Edge, ouvre le menu du navigateur, puis « Installer ».':' In Chrome or Edge, open the browser menu, then “Install”.'):''}</p>${play?`<a class="go" style="display:inline-grid;place-items:center;text-decoration:none" href="${PLAY}">Google Play</a>`:ev?`<button class="go" id="inst">${fr?'Installer':'Install'}</button>`:''}`};
+document.querySelector('#v-guide h1').after(d);show();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;show()});
+addEventListener('appinstalled',()=>d.remove());
+d.addEventListener('click',e=>{if(e.target.id=='inst'&&ev){ev.prompt();ev=null;show()}});
+})();
