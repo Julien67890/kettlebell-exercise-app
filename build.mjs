@@ -7,6 +7,8 @@ const cfg=JSON.parse(fs.readFileSync(path.join(here,'config.json'))),BASE=(proce
 const data=l=>JSON.parse(fs.readFileSync(path.join(here,`content/data.${l}.json`))),D={en:data('en'),fr:data('fr')},C={en,fr};
 const REF={F:[[6,8,12],[8,12,16],[12,16,24]],H:[[8,12,16],[12,16,24],[16,24,32]]};
 const ZONES=JSON.parse(fs.readFileSync(path.join(here,'content/zones.json')));const DET=Object.keys(en.ex);
+// The app's "Popular" list, with the choice it makes when the visitor has a single kettlebell.
+const POP=JSON.parse(/const POP=(\[[^\]]*\])/.exec(fs.readFileSync(path.join(here,'app-src/index.html'),'utf8'))[1].replaceAll("'",'"')).map(i=>i=='fermier'?'marche':i);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const nb=(s,l)=>l=='fr'?s.replace(/ ([:;?!»])/g,'\u00a0$1').replace(/« /g,'«\u00a0'):s;
 const cap=s=>s[0].toUpperCase()+s.slice(1);
@@ -59,7 +61,7 @@ for(const l of ['en','fr']){
 b.querySelectorAll('button').forEach(t=>t.addEventListener('click',()=>{b.querySelectorAll('svg').forEach(s=>s.setAttribute('viewBox',t.dataset.v+' 0 450 1180'));b.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o==t))}));
 for(const e of ['mouseover','focusin'])b.addEventListener(e,v=>z(v.target.closest('[data-z]')?.dataset.z));b.addEventListener('mouseleave',()=>z())})()</script>
 <section class="w feats">${[1,2,3].map(i=>`<div class="feat"><div class="shot"><img src="${u(`assets/app-${l}-${i}.webp`)}" width="390" height="700" loading="lazy" alt=""></div><h2>${h['f'+i]}</h2><p>${h[`f${i}p`]}</p></div>`).join('')}</section>
-<section class="w"><h2>${h.start}</h2><p>${h.startp}</p><div class="grid">${DET.slice(0,8).map(i=>card(u,i)).join('')}</div><p><a class="more" href="${u(P(l,'ex'))}">${h.cta2}</a></p></section>
+<section class="w"><h2>${h.start}</h2><p>${h.startp}</p><div class="grid">${POP.map(i=>card(u,i)).join('')}</div><p><a class="more" href="${u(P(l,'ex'))}">${h.cta2}</a></p></section>
 <section class="band"><div class="w"><h2>${h.wo}</h2><p>${h.wop}</p><div class="wos">${wo.map((_,k)=>wcard(u,k)).join('')}</div></div></section>
 <section class="w"><h2>${h.inst}</h2><p>${h.instp}</p><dl class="inst">${h.instl.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>
 <div class="w txt">${faq(h.faqh,h.faq)}</div>`}});
