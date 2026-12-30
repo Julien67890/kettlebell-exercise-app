@@ -101,7 +101,7 @@ rep(/<link rel="stylesheet" href="https:\/\/fonts[^>]*>/.exec(h)[0],`<style>${FO
 rep(/<meta name="claude:search"[^>]*>\n?/.exec(h)[0],'');
 rep('<title>Kettlebell Coach</title>',`<title>Kettlebell Exercise: the free app</title><meta name="description" content="Free kettlebell app: 50 animated exercises, timed workouts, progress calendar. No account, no ads, works offline."><link rel="canonical" href="${BASE+APP}"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="../assets/icon-192.png"><link rel="apple-touch-icon" href="../assets/icon-180.png"><meta name="apple-mobile-web-app-title" content="Kettlebell">`);
 rep("if(s&&s.lang)return s.lang}catch{}","if(s&&s.lang)return s.lang}catch{}const u=new URLSearchParams(location.search).get('lang');if(u=='fr'||u=='en')return u;");
-rep("SEX=S.sex||'H';\n","SEX=S.sex||'H';if(!S.lang&&/[?&]lang=(fr|en)\\b/.test(location.search))S.lang=LANG;\n");
+rep("SEX=S.sex||'H';charger();\n","SEX=S.sex||'H';charger();if(!S.lang&&/[?&]lang=(fr|en)\\b/.test(location.search))S.lang=LANG;\n");
 rep('</body></html>',`<script>${fs.readFileSync(path.join(here,'content/pwa.js'),'utf8').replace('__PLAY__',JSON.stringify(cfg.playUrl||''))}</script></body></html>`);
 fs.writeFileSync(path.join(A,'index.html'),h);
 const man={id:'./',name:'Kettlebell Exercise',short_name:'Kettlebell',description:'50 animated kettlebell exercises, timed workouts and progress tracking.',start_url:'./',scope:'./',display:'standalone',background_color:'#141416',theme_color:'#141416',categories:['fitness','health'],icons:[192,512].map(s=>({src:`../assets/icon-${s}.png`,sizes:`${s}x${s}`,type:'image/png',purpose:'any'})).concat({src:'../assets/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'})};
