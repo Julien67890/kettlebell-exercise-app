@@ -404,9 +404,10 @@ function render(e,q,o){if(q.top){const z=(l)=>({...l,ky:l.ky-3.5,y:l.y-3.5});q={
  }else{const hd=q.mx===undefined?.5:Math.max(0,Math.min(1,(q.mx-.5)*8+.5)),A=AR.F.hand,B=AR.B.hand,g=q.R.ex===undefined?A:[mx(A[0],B[0],hd),mx(A[1],B[1],hd)],pack=()=>{bell(g,q.b);drawArm(AR.F,{hl:ha});drawArm(AR.B,{hl:ha})};
   if(q.hc){const G=[(q.h[0]+q.g[0])*U,-(q.h[1]+50+q.g[1])*U],pr=q.d>0?AR.F:AR.B,op=q.d>0?AR.B:AR.F,y1=(k.EL[1]+34-k.abx[1])/k.abx[3],all=()=>{bell(G,q.b);drawArm(op,{hl:ha});drawArm(pr,{hl:ha})};
    if(q.der)all();LG.forEach(l=>lpad(l));body(LG);if(q.der){drawArm(op,{hl:ha,yc:mx(1,y1,q.cf)});drawArm(pr,{hl:ha,yc:mx(1,y1,q.cf)})}else all()}
+  else if(e.bs){/* au repos : cloche posée au sol à côté */const bx=e.bs*U;oval(bx,3*U,14*U*o.bk,3*U,[0,0,0,.17]);bell([bx,-BAS*o.bk*U],0);LG.forEach(l=>lpad(l));body(LG);drawArm(AR.F);drawArm(AR.B)}
   else{if(q.z<0)pack();LG.forEach(l=>lpad(l));body(LG);if(!(q.z<0))pack()}}
  gl.disable(gl.SCISSOR_TEST);return cv}
-let bellGeo,bz=0,onlost,ARMLOG=null;const bellS=z=>{if(bz!=z){bz=z;bellGeo=geo([-30*z,-15*z,30*z,45*z],60*z,60*z)}};
+const BAS=31;/* hauteur de la prise au-dessus du sol, cloche posée */let bellGeo,bz=0,onlost,ARMLOG=null;const bellS=z=>{if(bz!=z){bz=z;bellGeo=geo([-30*z,-15*z,30*z,45*z],60*z,60*z)}};
 return{load,has,render,set log(x){ARMLOG=x},get canvas(){return cv},set onlost(f){onlost=f}}})();
 </script>
 <script>
@@ -738,7 +739,7 @@ function hold(q){return q.mx===undefined?.5:Math.max(0,Math.min(1,(q.mx-.5)*8+.5
 function front(A,q){const j=fj(q),T=mat('F_to',j.h,j.C),nk=to(T,...BODY[SEX].nF);
  const leg=(l,s)=>{const m=s>0,a=mat('F_th',l[0],l[1],m),b=mat('F_sk',l[1],l[2],m);return[[['F_sk',b],['F_fo',rot('F_fo',l[2],0,m)],['F_th',a],['F_sh',a]],act(A,'F_th',a,'add','quads')+act(A,'F_sk',b,'mollets')]};
  const r=leg(j.r,1),l=leg(j.l,-1),legs=grp2(l[0])+l[1]+grp2(r[0])+r[1],pe=grp2([['F_pe',mat('F_pe',j.h,j.C)]]);
- const arms=armG(A,'F_',j.S[1],j.R,true)+armG(A,'F_',j.S[-1],j.Lf,false),pack=bell(q.R.ex===undefined?j.R[1]:mid(j.R[1],j.Lf[1],hold(q)),q.b)+arms;
+ const arms=armG(A,'F_',j.S[1],j.R,true)+armG(A,'F_',j.S[-1],j.Lf,false),pack=bell(A.bs?[A.bs,31*BK]:q.R.ex===undefined?j.R[1]:mid(j.R[1],j.Lf[1],hold(q)),q.b)+arms;
  const torso=grp2([['F_to',T]])+act(A,'F_to',T,'dos','abdos','pecs')+use('F_hd',rot('F_hd',nk,q.t*.8));
  const sh=`<ellipse cx="${f1(j.h[0]*.5)}" cy="4" rx="${q.r.kx?34:Math.abs(q.r[0])+20}" ry="4" fill="#0000002b"/>`;
  return sh+(q.z<0?pack:'')+(q.top?torso+pe+legs:torso+legs+pe)+(q.z<0?'':pack)}
@@ -765,11 +766,11 @@ const endT=(e,i)=>{if(e.fn)return e.T*i/4+1;let t=0;for(const s of e.q){t+=s.d;i
 /* Côtés : de face la cloche est à droite de l'écran, donc dans la main gauche ; inv = jambe d'appui opposée */
 const flip=(e,s)=>!!e.one&&(s=='D')==!!(e.v||e.inv);
 const lab=(e,s)=>EN?(e.u=='Départ'?'Start '+(s=='D'?'right':'left'):(s=='D'?'Right ':'Left ')+(e.u=='Jambe'?'leg':'arm')):(e.u||'Bras')+(s=='D'?(e.u=='Jambe'?' droite':e.u?' à droite':' droit'):(e.u?(e.u=='Jambe'?' gauche':' à gauche'):' gauche'));
-const draw=(e,q,s='D')=>(BK=e.two||e.id=='souleve'||e.id=='sumo'?1:+Math.max(.84,Math.min(1.14,Math.cbrt(load(e)/16))).toFixed(3),`<rect x="-900" y="0" width="1800" height="900" fill="var(--floor)"/><g ${flip(e,s)?`transform="translate(${f1(e.cx)} 0) scale(-1 1)"`:''}>`+(q.m===undefined?'':[...Array(14)].map((_,i)=>`<rect x="${f1((i-7)*45-q.m*90)}" y="9" width="22" height="2.500" rx="1.200" fill="#0000002b"/>`).join(''))+(e.v?front:side)(e,q)+'</g>');
+const draw=(e,q,s='D',c=e.de||e)=>(BK=c.two||c.id=='souleve'||c.id=='sumo'?1:+Math.max(.84,Math.min(1.14,Math.cbrt(load(c)/16))).toFixed(3),`<rect x="-900" y="0" width="1800" height="900" fill="var(--floor)"/><g ${flip(e,s)?`transform="translate(${f1(e.cx)} 0) scale(-1 1)"`:''}>`+(q.m===undefined?'':[...Array(14)].map((_,i)=>`<rect x="${f1((i-7)*45-q.m*90)}" y="9" width="22" height="2.500" rx="1.200" fill="#0000002b"/>`).join(''))+(e.v?front:side)(e,q)+'</g>');
 /* Personnages animés (KB3, plus haut) : dessinés sur des <canvas>. Sans WebGL2, on garde les dessins SVG ci-dessus (GL faux). */
 let GL=false;try{GL=!!document.createElement('canvas').getContext('webgl2')}catch{}
 if(GL)for(const[i,p]of Object.entries({"windmill":{"up":1,"K":[{"h":[0,92.5],"t":0,"r":[24.5,8],"l":[24.5,8],"R":[177,180],"L":[22,16],"b":28},{"h":[14,90],"t":-70,"r":[24.5,8],"l":[24.5,8],"R":[180,180],"L":[-19,-17],"b":28}]},"halo":{"vb":"-56 -204 112 218","cx":0,"K":[{"h":[0,93.3],"t":0,"r":[14,8],"l":[14,8],"R":[0,0],"L":[0,0],"b":180,"z":1,"hc":[1,0]},{"h":[0,93.3],"t":0,"r":[14,8],"l":[14,8],"R":[0,0],"L":[0,0],"b":180,"z":1,"hc":[0,1]},{"h":[0,93.3],"t":0,"r":[14,8],"l":[14,8],"R":[0,0],"L":[0,0],"b":180,"z":1,"hc":[-1,0]},{"h":[0,93.3],"t":0,"r":[14,8],"l":[14,8],"R":[0,0],"L":[0,0],"b":180,"z":1,"hc":[0,-1]}]}}))Object.assign(byId[i],p);
-const taille=e=>e.two||e.id=='souleve'||e.id=='sumo'?1:Math.max(.84,Math.min(1.14,Math.cbrt(load(e)/16)));
+const taille=(e0,e=e0.de||e0)=>e.two||e.id=='souleve'||e.id=='sumo'?1:Math.max(.84,Math.min(1.14,Math.cbrt(load(e)/16)));
 const cadre=e=>{if(SEX!='F'||e.v||!(e.K[0].t<-60))return e.vb;const[x,y,w,h]=e.vb.split(' ').map(Number);return[x-18,y,w+18,h].join(' ')};/* place pour la queue de cheval, allongée */
 const sol=()=>{const c=getComputedStyle(RT).getPropertyValue('--floor').trim(),n=parseInt(c.slice(1),16);return[(n>>16)/255,(n>>8&255)/255,(n&255)/255,1]};let solC=null;
 function peindre(c,e,q,s){const d=Math.min(2,devicePixelRatio||1),w=Math.round(c.clientWidth*d),h=Math.round(c.clientHeight*d);if(!w||!h||!KB3.has(SEX))return false;if(c.width!=w||c.height!=h){c.width=w;c.height=h}
@@ -928,13 +929,18 @@ const beep=(f=880,d=.12)=>{if(!S.sound)return;try{ac??=new(window.AudioContext||
 const lock=async()=>{try{wl=await navigator.wakeLock?.request('screen')}catch{}};
 function start(p){const[w,r]=TM[p.lv]?tps(p.lv):[],st=p.st||[{k:'prep',s:10,e:p.ex[0]}];if(!p.st)for(let i=0;i<p.m;i++){const id=p.ex[i%p.ex.length],n=i+1,one=byId[id].one,q=adj(byId[id]).c>0?.75:1,h=Math.round(cote(p.lv)*q),W=Math.round(w*q);if(one)st.push({k:'work',s:h,e:id,n,sd:'D',half:1},{k:'swap',s:5,e:id,n,sd:'G'},{k:'work',s:h,e:id,n,sd:'G'});else st.push({k:'work',s:W,e:id,n});if(i<p.m-1)st.push({k:'rest',s:one?55-2*h:r+w-W,e:p.ex[(i+1)%p.ex.length]})}
  run={p,st,i:0,left:st[0].s,on:true,last:performance.now(),done:0,ok:{}};try{if(!window.KB)history.pushState({run:1},'')}catch{}$('#v-ex').innerHTML='';beep(600);lock();$('#play').hidden=false;document.body.style.overflow='hidden';barre();step()}
+/* Repos : l'athlète souffle, bras relâchés, cloche posée à côté (bs = sa place, de = exercice suivant, pour la taille de la cloche).
+   Les 5 dernières secondes, il se remet en place pour l'exercice suivant. */
+const REPOS={id:'repos',v:1,p:[],s:[],bs:44,cx:0,vb:'-55 -194 116 208',q:[{i:0,d:1900,p:500},{i:1,d:1500,p:200}],T:4100,K:[[1,11,4],[1.02,13,6]].map(([tl,a,f])=>({h:[0,93.3],t:0,tl,r:[14,8],l:[14,8],R:[a,f],L:[a,f],b:0,z:1}))};
+const souffle=s=>s.k=='rest'&&run.left>5,bouge=()=>{const s=run.st[run.i];return run.on&&(s.k=='work'||souffle(s))};
+function athlete(){const s=run.st[run.i],e=byId[s.e],r=souffle(s);if(r)REPOS.de=e;an={e:r?REPOS:e,t:s.k=='work'||r?0:endT(e,0),play:bouge(),sp:1,el:$('#anim'),side:r?'':s.sd||'D'};an.el.setAttribute('aria-label',r?L('Repos','Rest'):L('Animation : ','Animation: ')+e.n);paint()}
 function step(){const s=run.st[run.i],e=byId[s.e];if(s.rp)run.on=true;/* pas de bouton Pause dans une série en répétitions */$('#play').className=s.k=='work'?'':'rest';
  $('#play').innerHTML=`<div class="stage y">${scene(e)}<div class="top"><button data-a="stop">${L('Arrêter','Stop')}</button><button data-a="snd">${S.sound?L('Son activé','Sound on'):L('Son coupé','Sound off')}</button></div>${e.one?`<b id="sd" class="sb"></b>`:''}</div><div class="pz"><div class="s">${s.k=='work'?L(`Série ${s.n} sur ${run.p.m}`,`Set ${s.n} of ${run.p.m}`):s.k=='swap'?L('Changer de côté :','Switch sides:'):s.k=='rest'?L('Repos, ensuite :','Rest, next up:'):L('Prêt ? On commence par :','Ready? First up:')}</div><h2>${e.n}</h2><div class="t" id="tt">${s.rp?`${s.rp}<small> ${e.fn?L('pas','steps'):s.rp>1?L('répétitions','reps'):L('répétition','rep')}</small>`:''}</div><p id="tip">${s.rp&&s.k=='work'?`${kgT(e)}. ${e.br}`:s.k=='work'?`${kgT(e)} · ${reps(e).n} ${e.fn?L('pas','steps'):L('répétitions','reps')} ${L('au maximum','max')}. ${e.br}`:`${kgT(e)}. ${e.set}`}</p><div class="bar"><i id="pb"></i></div><div class="pb"><button class="alt" data-a="prev">${L('Précédent','Previous')}</button>${s.rp?`<button class="go" data-a="fini">${L('Série finie','Set done')}</button>`:`<button class="go" data-a="pause">${run.on?'Pause':L('Reprendre','Resume')}</button>`}<button class="alt" data-a="next">${L('Passer','Skip')}</button></div></div>`;
- an={e,t:s.k=='work'?0:endT(e,0),play:run.on&&s.k=='work',sp:1,el:$('#anim'),side:s.sd||'D'};paint();tick()}
+ athlete();tick()}
 function tick(){const s=run.st[run.i];if(!s.rp)$('#tt').textContent=Math.max(0,Math.ceil(run.left));$('#pb').style.width=Math.min(1,1-run.left/s.s)*100+'%'}
 setInterval(()=>{if(!run||run.end||!run.on)return;const n=performance.now(),dt=(n-run.last)/1000;run.last=n;const s=run.st[run.i],a=Math.ceil(run.left);run.left-=dt;if(s.k=='work'&&(!s.rp||run.left>-2*s.s))run.done+=dt;if(s.rp)return tick();const b=Math.ceil(run.left);
  if(b<a){if(b>0&&b<=3)beep(700);}
- if(run.left<=0)go(1);else tick()},100);
+ if(run.left<=0)go(1);else{if(an.e==REPOS&&run.left<=5)athlete();tick()}},100);
 /* une série compte dès que la moitié de son temps (d'un côté au moins) est faite ; la refaire ne la compte pas deux fois */
 const cnt=()=>{const s=run.st[run.i];if(s.k=='work'&&!s.rp&&run.left<=s.s/2)run.ok[s.n]=s.e},faites=()=>Object.keys(run.ok).length;
 function go(d){cnt();if(d>0&&run.i==run.st.length-1)return finish();run.i=Math.max(0,run.i+d);run.left=run.st[run.i].s;run.last=performance.now();beep(run.st[run.i].k=='work'?1050:520,.35);navigator.vibrate?.(run.st[run.i].k=='work'?[120,60,120]:150);step()}
@@ -943,7 +949,7 @@ function finish(){beep(1200,.5);const n=faites();run.end={d:Date.now(),...run.pv
 /* Retour pendant une séance : pause et confirmation, au lieu de tout perdre. Un second Retour reprend la séance. */
 function quitter(){if(run.end)return;const o=$('.ask');if(o)return reprendre();cnt();run.av=run.on;run.on=false;an.play=false;const n=faites();
  $('#play').insertAdjacentHTML('beforeend',`<div class="ask" role="dialog" aria-modal="true" aria-labelledby="ask-t"><div><h2 id="ask-t">${L('Arrêter la séance ?','Stop the workout?')}</h2><p>${n?L(`${n} série${n>1?'s':''} faite${n>1?'s':''}. Tu peux l’enregistrer dans ton suivi.`,`${n} set${n>1?'s':''} done. You can save it to your progress.`):L('Aucune série faite pour l’instant.','No set done yet.')}</p><button class="go" data-a="reste">${L('Continuer la séance','Keep going')}</button>${n?`<button class="alt" data-a="garde">${L('Enregistrer et arrêter','Save and stop')}</button>`:''}<button class="alt" data-a="nolog">${n?L('Arrêter sans enregistrer','Stop without saving'):L('Arrêter','Stop')}</button></div></div>`);$('.ask button').focus()}
-function reprendre(){$('.ask').remove();run.on=run.av;run.last=performance.now();an.play=run.on&&run.st[run.i].k=='work'}
+function reprendre(){$('.ask').remove();run.on=run.av;run.last=performance.now();an.play=bouge()}
 /* dans l'appli Android, le bouton Retour passe d'abord par ici ; sur le web, par l'entrée d'historique ajoutée au départ */
 window.kbBack=()=>{if(run){quitter();return true}if(pf&&!$('#v-suivi').hidden){pf=null;stats();return true}return false};
 let vers=null;addEventListener('popstate',()=>{if(run){try{history.pushState({run:1},'')}catch{}quitter()}else if(vers!==null){const h=vers;vers=null;if(h)location.hash=h}});
@@ -1097,7 +1103,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-g],butto
  else if(d.feel){S.log.unshift({...run.end,f:d.feel});save();close('suivi')}
  else switch(d.a){case'pv':move(-1);break;case'nv':move(1);break;case'back':location.hash=from;break;case'pp':an.play=!an.play;ppLabel();break;case'slow':an.sp=an.sp==1?.4:1;b.setAttribute('aria-pressed',an.sp<1);b.textContent=an.sp<1?L('Vitesse normale','Normal speed'):L('Ralenti','Slow motion');break;
  case'solo':lance(serP(an.e));break;case'serdef':delete S.ser[an.e.id];save();refiche();break;case'fini':{const x=run.st[run.i];run.ok[x.n]=x.e;go(1);break}case'regle':ed={i:-1,pl:1,p:planP()};seances();scrollTo(0,0);break;case'edgo':{const p=ed.p;p.n=p.n.trim()||L('Mon programme','My program');ed=null;lance(p);break}case'gen':gen();seances();$('#plan-t').scrollIntoView({block:'start'});break;case'start':start(plan);break;
- case'pause':run.on=!run.on;run.last=performance.now();an.play=run.on&&run.st[run.i].k=='work';b.textContent=run.on?'Pause':L('Reprendre','Resume');break;case'next':go(1);break;case'prev':go(-1);break;case'snd':S.sound=S.sound?0:1;save();b.textContent=S.sound?L('Son activé','Sound on'):L('Son coupé','Sound off');break;
+ case'pause':run.on=!run.on;run.last=performance.now();an.play=bouge();b.textContent=run.on?'Pause':L('Reprendre','Resume');break;case'next':go(1);break;case'prev':go(-1);break;case'snd':S.sound=S.sound?0:1;save();b.textContent=S.sound?L('Son activé','Sound on'):L('Son coupé','Sound off');break;
  case'stop':cnt();if(run.done>=20||faites())finish();else close();break;case'nolog':close();break;case'reste':reprendre();break;case'garde':finish();break;case'okp':$('#play').hidden=true;$('#play').className='';$('#play').innerHTML='';document.body.style.overflow='';route();break;case'toS':location.hash='seances';break;case'newprev':pf={j:iso(dsel||Date.now()),h:S.prev.at(-1)?.h||'18:00',w:0,k:''};stats();scrollTo(0,0);break;case'okprev':okprev();break;case'noprev':pf=null;stats();break;
  case'newprog':ed={i:-1,p:{n:'',c:0,ex:[]}};seances();scrollTo(0,0);break;case'pick':ed.pick=1;ed.y=scrollY;pg='';seances();scrollTo(0,0);break;case'okpick':ed.pick=0;seances();scrollTo(0,ed.y||0);break;
  case'okprog':ed.p.n=ed.p.n.trim()||L('Mon programme','My program');if(ed.i<0)S.my.push(ed.p);else S.my[ed.i]=ed.p;ed=null;save();seances();$('#my-t').scrollIntoView({block:'start'});break;case'noprog':ed=null;seances();scrollTo(0,0);break;
